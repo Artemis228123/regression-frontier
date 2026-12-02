@@ -1,0 +1,77 @@
+﻿<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Regression Frontier</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6 19V5m0 10 12-7V5" stroke="currentColor" stroke-width="1.5"/><circle cx="6" cy="5" r="2"/><circle cx="18" cy="5" r="2"/><circle cx="6" cy="19" r="2"/></svg></span>Regression Frontier</div>
+    <nav aria-label="Workbench"><a href="#map-title">Incident map</a><a href="#sandbox">Evidence lab</a></nav>
+    <button id="theme" type="button">Light mode</button>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="title">
+      <div><p class="eyebrow">CI REGRESSION ANALYSIS</p><h1 id="title">Trace where the regression could have started.</h1><p class="lede">Follow Git ancestry, compare CI attempts, and inspect the evidence for each possible boundary.</p></div>
+      <label class="test-field">Test under investigation<select id="test"></select></label>
+    </section>
+    <p id="error" class="error" role="alert" hidden></p>
+    <div class="metrics" aria-label="Incident summary">
+      <div><span>Commits in scope</span><strong id="commit-count">—</strong></div>
+      <div><span>Possible boundaries</span><strong id="candidate-count">—</strong></div>
+      <div><span>Mixed evidence</span><strong id="mixed-count">—</strong></div>
+      <div><span>Evidence model</span><strong id="model-status">Loading</strong></div>
+    </div>
+    <div class="workspace">
+      <section class="panel map" aria-labelledby="map-title">
+        <div class="panel-heading">
+          <div><h2 id="map-title" tabindex="-1">Incident map</h2><p id="map-caption">Arrows connect parents to children. <span class="keyboard-hint">Use arrow keys to inspect commits.</span><span class="touch-hint">Swipe the map to explore.</span></p></div>
+          <div class="zoom" aria-label="Map zoom"><button id="zoom-out" aria-label="Zoom out">−</button><output id="zoom-label">100%</output><button id="zoom-in" aria-label="Zoom in">+</button></div>
+        </div>
+        <div class="toolbar">
+          <form id="sha-search" role="search" aria-label="Commit lookup"><label><span class="sr-only">Search SHA</span><input id="search" type="search" placeholder="Search SHA prefix" autocomplete="off"></label><button type="submit">Go</button></form>
+          <label><span class="sr-only">Filter commits</span><select id="filter"><option value="all">All commits</option><option value="candidate">Possible boundaries</option><option value="confirmed">Confirmed boundaries</option><option value="mixed">Mixed evidence</option></select></label>
+        </div>
+        <div id="viewport" class="viewport">
+          <div id="graph" class="graph" role="group" aria-label="Commit graph. Use arrow keys to move between commits."></div>
+        </div>
+        <p id="graph-message" class="graph-message" role="status" hidden></p>
+        <div class="legend" aria-label="CI outcome legend">
+          <span class="pass"><i></i> Pass</span><span class="fail"><i></i> Fail</span><span class="mixed"><i></i> Mixed</span><span class="unknown"><i></i> Unknown</span><span class="boundary"><i></i> Possible boundary</span>
+          <span id="witness-legend" class="witness" hidden><i></i> Failure witness</span><span id="conflict-legend" class="contradiction" hidden><i></i> Contradiction path</span>
+        </div>
+        <a id="inspect-link" href="#inspect-title" hidden>Read commit evidence ↓</a>
+      </section>
+      <aside class="panel inspector" aria-labelledby="inspect-title">
+        <div class="panel-heading"><div><p class="eyebrow">COMMIT INSPECTOR</p><h2 id="inspect-title" tabindex="-1">Select a commit</h2></div><span id="inspect-state"></span></div>
+        <div id="inspector-body"></div>
+        <div class="probe" id="probe"></div>
+      </aside>
+    </div>
+    <section id="sandbox" class="panel sandbox" aria-labelledby="sandbox-title">
+      <div class="panel-heading"><div><p class="eyebrow">EVIDENCE LAB</p><h2 id="sandbox-title">Try your own input</h2><p>Paste or drop complete Git history and bind JUnit reports to full commit SHAs.</p></div><button id="reset" type="button">Restore sample</button></div>
+      <div class="editors">
+        <div>
+          <label for="history">Git history</label><code class="command">git log --all --topo-order --format="%H %P"</code>
+          <textarea id="history" spellcheck="false" rows="7"></textarea>
+          <label class="file-label">Upload Git log<input id="history-file" type="file"></label>
+        </div>
+        <div>
+          <label for="report">JUnit report</label>
+          <div class="report-bar"><select id="report" aria-label="Report to edit"></select><button id="add" type="button">Add report</button><button id="remove" type="button">Remove</button></div>
+          <label class="binding">Bind to commit SHA<input id="binding" list="commits" spellcheck="false" autocomplete="off"></label>
+          <datalist id="commits"></datalist>
+          <label class="sr-only" for="xml">JUnit XML</label><textarea id="xml" spellcheck="false" rows="4"></textarea>
+          <label class="file-label">Upload JUnit XML<input id="xml-file" type="file" accept=".xml,application/xml,text/xml"></label>
+        </div>
+      </div>
+      <div class="sandbox-footer"><button id="recompute" class="primary" type="button">Recompute incident</button><span id="activity" role="status"></span><a id="analysis-link" href="#map-title" hidden>View updated incident ↑</a></div>
+    </section>
+    <footer>Regression Frontier <span>·</span> Git ancestry and JUnit evidence</footer>
+  </main>
+</body>
+</html>

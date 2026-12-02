@@ -1,0 +1,6 @@
+node_modules/
+.worktrees/
+*.sqlite*
+.tmp/
+.studio/
+*.tgz

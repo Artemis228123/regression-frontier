@@ -1,0 +1,32 @@
+{
+    "reports":  [
+                    {
+                        "sha":  "d794c48f36e9131c748c9776db1c8fe64821e733",
+                        "file":  "base.xml"
+                    },
+                    {
+                        "sha":  "95791a20000b507e017c09f188892659faa088db",
+                        "file":  "main.xml"
+                    },
+                    {
+                        "sha":  "d93836cb50c4f5efd6f040043611768d8a68d36d",
+                        "file":  "merge.xml"
+                    },
+                    {
+                        "sha":  "9818c6e9ab93ea16388829e94751b6647f2e1ba6",
+                        "file":  "followup.xml"
+                    }
+                ],
+    "testKey":  "[\"Checkout\",\"authorizes\"]",
+    "log":  "history.log",
+    "refs":  [
+                 {
+                     "sha":  "9818c6e9ab93ea16388829e94751b6647f2e1ba6",
+                     "name":  "refs/heads/main"
+                 },
+                 {
+                     "sha":  "cddc3d32b83a75766ae4b011e1f8b3c2337120ed",
+                     "name":  "refs/heads/feature/checkout"
+                 }
+             ]
+}

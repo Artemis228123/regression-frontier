@@ -1,0 +1,26 @@
+{
+  "request": {
+    "log": "",
+    "reports": []
+  },
+  "response": {
+    "history": {
+      "commits": [],
+      "edges": [],
+      "refs": []
+    },
+    "observations": [],
+    "testKeys": [],
+    "testKey": null,
+    "analysis": {
+      "status": "consistent",
+      "allPassFeasible": true,
+      "contradiction": null,
+      "candidates": []
+    },
+    "ranking": {
+      "status": "settled",
+      "probes": []
+    }
+  }
+}

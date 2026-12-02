@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Run test suite
+        run: npm test
+      - name: Run read-only benchmark
+        run: npm run benchmark
+      - name: Smoke-test packed CLI outside checkout
+        shell: bash
+        run: |
+          TARBALL="$(pwd)/$(npm pack --silent)"
+          INSTALL_DIR="$(mktemp -d)"
+          WORK_DIR="$(mktemp -d)"
+          trap 'rm -rf "$INSTALL_DIR" "$WORK_DIR" "$TARBALL"' EXIT
+          npm --prefix "$INSTALL_DIR" install --no-audit --no-fund "$TARBALL"
+          PKG="$INSTALL_DIR/node_modules/regression-frontier"
+          cd "$WORK_DIR"
+          OUT="$("$INSTALL_DIR/node_modules/.bin/regression-frontier" analyze \
+            --git-log "$PKG/samples/history.log" \
+            --report d794c48f36e9131c748c9776db1c8fe64821e733 "$PKG/samples/base.xml" \
+            --report 95791a20000b507e017c09f188892659faa088db "$PKG/samples/main.xml" \
+            --report d93836cb50c4f5efd6f040043611768d8a68d36d "$PKG/samples/merge.xml" \
+            --report 9818c6e9ab93ea16388829e94751b6647f2e1ba6 "$PKG/samples/followup.xml" \
+            --test Checkout authorizes --json)"
+          printf '%s' "$OUT" | node -e "
+            const d = JSON.parse(require('fs').readFileSync(0, 'utf8'));
+            const cands = (d.analysis?.candidates || []).map(c => c.sha.slice(0, 8)).sort();
+            const expected = ['9818c6e9', 'cddc3d32', 'd93836cb'];
+            if (JSON.stringify(cands) !== JSON.stringify(expected)) {
+              console.error('Unexpected candidates:', cands);
+              process.exit(1);
+            }
+          "

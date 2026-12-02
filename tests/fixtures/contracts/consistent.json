@@ -1,0 +1,315 @@
+{
+  "request": {
+    "log": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee dddddddddddddddddddddddddddddddddddddddd\r\ndddddddddddddddddddddddddddddddddddddddd bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb cccccccccccccccccccccccccccccccccccccccc\r\ncccccccccccccccccccccccccccccccccccccccc aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\r\nbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\r\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\r\n",
+    "refs": [
+      {
+        "sha": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "name": "refs/heads/main"
+      },
+      {
+        "sha": "cccccccccccccccccccccccccccccccccccccccc",
+        "name": "refs/heads/feature/checkout"
+      }
+    ],
+    "reports": [
+      {
+        "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "source": "base.xml",
+        "xml": "<testsuite name=\"checkout\"><testcase classname=\"Checkout\" name=\"authorizes\"/></testsuite>\r\n"
+      },
+      {
+        "sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "source": "main.xml",
+        "xml": "<testsuite name=\"checkout\"><testcase classname=\"Checkout\" name=\"authorizes\"/></testsuite>\r\n"
+      },
+      {
+        "sha": "dddddddddddddddddddddddddddddddddddddddd",
+        "source": "merge.xml",
+        "xml": "<testsuites><testsuite name=\"checkout\"><testcase classname=\"Checkout\" name=\"authorizes\"><failure message=\"timeout\"/></testcase><testcase classname=\"Checkout\" name=\"authorizes\"/></testsuite></testsuites>\r\n"
+      },
+      {
+        "sha": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "source": "followup.xml",
+        "xml": "<testsuite name=\"checkout\"><testcase classname=\"Checkout\" name=\"authorizes\"><error message=\"service unavailable\"/></testcase></testsuite>\r\n"
+      }
+    ],
+    "testKey": "[\"Checkout\",\"authorizes\"]",
+    "reviews": []
+  },
+  "response": {
+    "history": {
+      "commits": [
+        {
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "parents": []
+        },
+        {
+          "sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "parents": [
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          ]
+        },
+        {
+          "sha": "cccccccccccccccccccccccccccccccccccccccc",
+          "parents": [
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          ]
+        },
+        {
+          "sha": "dddddddddddddddddddddddddddddddddddddddd",
+          "parents": [
+            "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "cccccccccccccccccccccccccccccccccccccccc"
+          ]
+        },
+        {
+          "sha": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+          "parents": [
+            "dddddddddddddddddddddddddddddddddddddddd"
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "parent": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "child": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        },
+        {
+          "parent": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "child": "cccccccccccccccccccccccccccccccccccccccc"
+        },
+        {
+          "parent": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "child": "dddddddddddddddddddddddddddddddddddddddd"
+        },
+        {
+          "parent": "cccccccccccccccccccccccccccccccccccccccc",
+          "child": "dddddddddddddddddddddddddddddddddddddddd"
+        },
+        {
+          "parent": "dddddddddddddddddddddddddddddddddddddddd",
+          "child": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+        }
+      ],
+      "refs": [
+        {
+          "name": "refs/heads/feature/checkout",
+          "sha": "cccccccccccccccccccccccccccccccccccccccc"
+        },
+        {
+          "name": "refs/heads/main",
+          "sha": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+        }
+      ]
+    },
+    "observations": [
+      {
+        "id": "[\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"[\\\"Checkout\\\",\\\"authorizes\\\"]\"]",
+        "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "testKey": "[\"Checkout\",\"authorizes\"]",
+        "attempts": [
+          {
+            "testKey": "[\"Checkout\",\"authorizes\"]",
+            "classname": "Checkout",
+            "name": "authorizes",
+            "ordinal": 1,
+            "status": "pass",
+            "line": 1,
+            "column": 28,
+            "outcome": "pass",
+            "id": "[\"[\\\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\\\",\\\"ce0b5182f3154c5bc2a7cd52385990bf1b9dddc29db6473a4eb3e304873f6f56\\\"]\",1]",
+            "reportId": "[\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"ce0b5182f3154c5bc2a7cd52385990bf1b9dddc29db6473a4eb3e304873f6f56\"]",
+            "source": "base.xml",
+            "sources": [
+              "base.xml"
+            ]
+          }
+        ],
+        "mixed": false,
+        "outcome": "pass"
+      },
+      {
+        "id": "[\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"[\\\"Checkout\\\",\\\"authorizes\\\"]\"]",
+        "sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "testKey": "[\"Checkout\",\"authorizes\"]",
+        "attempts": [
+          {
+            "testKey": "[\"Checkout\",\"authorizes\"]",
+            "classname": "Checkout",
+            "name": "authorizes",
+            "ordinal": 1,
+            "status": "pass",
+            "line": 1,
+            "column": 28,
+            "outcome": "pass",
+            "id": "[\"[\\\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\\\",\\\"ce0b5182f3154c5bc2a7cd52385990bf1b9dddc29db6473a4eb3e304873f6f56\\\"]\",1]",
+            "reportId": "[\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"ce0b5182f3154c5bc2a7cd52385990bf1b9dddc29db6473a4eb3e304873f6f56\"]",
+            "source": "main.xml",
+            "sources": [
+              "main.xml"
+            ]
+          }
+        ],
+        "mixed": false,
+        "outcome": "pass"
+      },
+      {
+        "id": "[\"dddddddddddddddddddddddddddddddddddddddd\",\"[\\\"Checkout\\\",\\\"authorizes\\\"]\"]",
+        "sha": "dddddddddddddddddddddddddddddddddddddddd",
+        "testKey": "[\"Checkout\",\"authorizes\"]",
+        "attempts": [
+          {
+            "testKey": "[\"Checkout\",\"authorizes\"]",
+            "classname": "Checkout",
+            "name": "authorizes",
+            "ordinal": 1,
+            "status": "failure",
+            "line": 1,
+            "column": 40,
+            "outcome": "fail",
+            "id": "[\"[\\\"dddddddddddddddddddddddddddddddddddddddd\\\",\\\"c530406281d9b370d88309ef339460261d230f21a474f18aec34c234eaa6c40d\\\"]\",1]",
+            "reportId": "[\"dddddddddddddddddddddddddddddddddddddddd\",\"c530406281d9b370d88309ef339460261d230f21a474f18aec34c234eaa6c40d\"]",
+            "source": "merge.xml",
+            "sources": [
+              "merge.xml"
+            ]
+          },
+          {
+            "testKey": "[\"Checkout\",\"authorizes\"]",
+            "classname": "Checkout",
+            "name": "authorizes",
+            "ordinal": 2,
+            "status": "pass",
+            "line": 1,
+            "column": 128,
+            "outcome": "pass",
+            "id": "[\"[\\\"dddddddddddddddddddddddddddddddddddddddd\\\",\\\"c530406281d9b370d88309ef339460261d230f21a474f18aec34c234eaa6c40d\\\"]\",2]",
+            "reportId": "[\"dddddddddddddddddddddddddddddddddddddddd\",\"c530406281d9b370d88309ef339460261d230f21a474f18aec34c234eaa6c40d\"]",
+            "source": "merge.xml",
+            "sources": [
+              "merge.xml"
+            ]
+          }
+        ],
+        "mixed": true,
+        "outcome": "unknown"
+      },
+      {
+        "id": "[\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"[\\\"Checkout\\\",\\\"authorizes\\\"]\"]",
+        "sha": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "testKey": "[\"Checkout\",\"authorizes\"]",
+        "attempts": [
+          {
+            "testKey": "[\"Checkout\",\"authorizes\"]",
+            "classname": "Checkout",
+            "name": "authorizes",
+            "ordinal": 1,
+            "status": "error",
+            "line": 1,
+            "column": 28,
+            "outcome": "fail",
+            "id": "[\"[\\\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\\\",\\\"c052ff01239b0d0c7ee5bf73d14f434fa4ed115eea2e67c30bc89ba807841205\\\"]\",1]",
+            "reportId": "[\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"c052ff01239b0d0c7ee5bf73d14f434fa4ed115eea2e67c30bc89ba807841205\"]",
+            "source": "followup.xml",
+            "sources": [
+              "followup.xml"
+            ]
+          }
+        ],
+        "mixed": false,
+        "outcome": "fail"
+      }
+    ],
+    "testKeys": [
+      "[\"Checkout\",\"authorizes\"]"
+    ],
+    "testKey": "[\"Checkout\",\"authorizes\"]",
+    "analysis": {
+      "status": "consistent",
+      "allPassFeasible": false,
+      "contradiction": null,
+      "candidates": [
+        {
+          "sha": "cccccccccccccccccccccccccccccccccccccccc",
+          "confirmed": false,
+          "conditional": false,
+          "certificateKey": "cccccccccccccccccccccccccccccccccccccccc"
+        },
+        {
+          "sha": "dddddddddddddddddddddddddddddddddddddddd",
+          "confirmed": false,
+          "conditional": false,
+          "certificateKey": "dddddddddddddddddddddddddddddddddddddddd"
+        },
+        {
+          "sha": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+          "confirmed": false,
+          "conditional": false,
+          "certificateKey": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+        }
+      ]
+    },
+    "ranking": {
+      "status": "review-needed",
+      "probes": [
+        {
+          "sha": "cccccccccccccccccccccccccccccccccccccccc",
+          "remainingIfPass": 2,
+          "remainingIfFail": 0
+        }
+      ]
+    }
+  },
+  "certificate": {
+    "request": {
+      "log": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee dddddddddddddddddddddddddddddddddddddddd\r\ndddddddddddddddddddddddddddddddddddddddd bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb cccccccccccccccccccccccccccccccccccccccc\r\ncccccccccccccccccccccccccccccccccccccccc aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\r\nbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\r\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\r\n",
+      "refs": [
+        {
+          "sha": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+          "name": "refs/heads/main"
+        },
+        {
+          "sha": "cccccccccccccccccccccccccccccccccccccccc",
+          "name": "refs/heads/feature/checkout"
+        }
+      ],
+      "reports": [
+        {
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "source": "base.xml",
+          "xml": "<testsuite name=\"checkout\"><testcase classname=\"Checkout\" name=\"authorizes\"/></testsuite>\r\n"
+        },
+        {
+          "sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "source": "main.xml",
+          "xml": "<testsuite name=\"checkout\"><testcase classname=\"Checkout\" name=\"authorizes\"/></testsuite>\r\n"
+        },
+        {
+          "sha": "dddddddddddddddddddddddddddddddddddddddd",
+          "source": "merge.xml",
+          "xml": "<testsuites><testsuite name=\"checkout\"><testcase classname=\"Checkout\" name=\"authorizes\"><failure message=\"timeout\"/></testcase><testcase classname=\"Checkout\" name=\"authorizes\"/></testsuite></testsuites>\r\n"
+        },
+        {
+          "sha": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+          "source": "followup.xml",
+          "xml": "<testsuite name=\"checkout\"><testcase classname=\"Checkout\" name=\"authorizes\"><error message=\"service unavailable\"/></testcase></testsuite>\r\n"
+        }
+      ],
+      "testKey": "[\"Checkout\",\"authorizes\"]",
+      "reviews": [],
+      "certificateKey": "dddddddddddddddddddddddddddddddddddddddd"
+    },
+    "response": {
+      "sha": "dddddddddddddddddddddddddddddddddddddddd",
+      "pass": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "cccccccccccccccccccccccccccccccccccccccc"
+      ],
+      "fail": [
+        "dddddddddddddddddddddddddddddddddddddddd",
+        "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+      ]
+    }
+  }
+}

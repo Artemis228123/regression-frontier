@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "gitVersion": "git version 2.45.2.windows.1",
+  "cases": [
+    {
+      "id": "linear",
+      "log": "07e56e47559928af8d57e1ffb0dbf622abd08553 ee40fa4ea0acc23509ed392c7d81c0debac97dbc\nee40fa4ea0acc23509ed392c7d81c0debac97dbc 2c60b8911311b0f6959a42dea452827015ade66d\n2c60b8911311b0f6959a42dea452827015ade66d d084480b69231a8bebbd360e546693b30ac6c542\nd084480b69231a8bebbd360e546693b30ac6c542 c2cb2f16133029d082402bd29fe0346d8474d0f0\nc2cb2f16133029d082402bd29fe0346d8474d0f0 73ac4ac5beeaa1fc011a6ce4ce9a04a7d8382627\n73ac4ac5beeaa1fc011a6ce4ce9a04a7d8382627 7a213ebb22008148c705821b206d2e9cd768c891\n7a213ebb22008148c705821b206d2e9cd768c891",
+      "initial": [
+        {
+          "sha": "7a213ebb22008148c705821b206d2e9cd768c891",
+          "outcome": "pass"
+        },
+        {
+          "sha": "07e56e47559928af8d57e1ffb0dbf622abd08553",
+          "outcome": "fail"
+        }
+      ],
+      "outcomes": {
+        "7a213ebb22008148c705821b206d2e9cd768c891": "pass",
+        "73ac4ac5beeaa1fc011a6ce4ce9a04a7d8382627": "pass",
+        "c2cb2f16133029d082402bd29fe0346d8474d0f0": "pass",
+        "d084480b69231a8bebbd360e546693b30ac6c542": "fail",
+        "2c60b8911311b0f6959a42dea452827015ade66d": "fail",
+        "ee40fa4ea0acc23509ed392c7d81c0debac97dbc": "fail",
+        "07e56e47559928af8d57e1ffb0dbf622abd08553": "fail"
+      },
+      "skips": [],
+      "steps": [
+        {
+          "sha": "d084480b69231a8bebbd360e546693b30ac6c542",
+          "eligible": [
+            "2c60b8911311b0f6959a42dea452827015ade66d",
+            "73ac4ac5beeaa1fc011a6ce4ce9a04a7d8382627",
+            "c2cb2f16133029d082402bd29fe0346d8474d0f0",
+            "d084480b69231a8bebbd360e546693b30ac6c542",
+            "ee40fa4ea0acc23509ed392c7d81c0debac97dbc"
+          ],
+          "outcome": "fail",
+          "output": "Bisecting: 2 revisions left to test after this (roughly 2 steps)\n[d084480b69231a8bebbd360e546693b30ac6c542] linear/3"
+        },
+        {
+          "sha": "c2cb2f16133029d082402bd29fe0346d8474d0f0",
+          "eligible": [
+            "73ac4ac5beeaa1fc011a6ce4ce9a04a7d8382627",
+            "c2cb2f16133029d082402bd29fe0346d8474d0f0"
+          ],
+          "outcome": "pass",
+          "output": "Bisecting: 0 revisions left to test after this (roughly 1 step)\n[c2cb2f16133029d082402bd29fe0346d8474d0f0] linear/2"
+        }
+      ],
+      "stop": {
+        "reason": "first-bad",
+        "status": 0,
+        "output": "d084480b69231a8bebbd360e546693b30ac6c542 is the first bad commit\ncommit d084480b69231a8bebbd360e546693b30ac6c542\nAuthor: Benchmark <bench@example.invalid>\nDate:   Mon Jan 1 00:00:00 2024 +0000\n\n    linear/3"
+      },
+      "transcript": "# bad: [07e56e47559928af8d57e1ffb0dbf622abd08553] linear/6\n# good: [7a213ebb22008148c705821b206d2e9cd768c891] linear/0\ngit bisect start '--no-checkout' '07e56e47559928af8d57e1ffb0dbf622abd08553' '7a213ebb22008148c705821b206d2e9cd768c891'\n# bad: [d084480b69231a8bebbd360e546693b30ac6c542] linear/3\ngit bisect bad d084480b69231a8bebbd360e546693b30ac6c542\n# good: [c2cb2f16133029d082402bd29fe0346d8474d0f0] linear/2\ngit bisect good c2cb2f16133029d082402bd29fe0346d8474d0f0\n# first bad commit: [d084480b69231a8bebbd360e546693b30ac6c542] linear/3"
+    },
+    {
+      "id": "parallel-introductions",
+      "log": "0d4f3911dbd1f601234dfcfa3a9cbaa916fb52b8 37f1971cde9d0c0058607ca453661c623141d974\n37f1971cde9d0c0058607ca453661c623141d974 6a77689f1de71905433b0199eb709c2d1b3469de 34972dc217a3924ed5227d4538baf7c873e50d87\n34972dc217a3924ed5227d4538baf7c873e50d87 a33b0d6f8b69bb6d3a095d817834118264bfe6e3\na33b0d6f8b69bb6d3a095d817834118264bfe6e3 aedfa7813530b99b287ff439cbb7fd87108bf91c\n6a77689f1de71905433b0199eb709c2d1b3469de 11dc5bd542c6f39f9aa6dc7c715be928d4256bdf\n11dc5bd542c6f39f9aa6dc7c715be928d4256bdf aedfa7813530b99b287ff439cbb7fd87108bf91c\naedfa7813530b99b287ff439cbb7fd87108bf91c",
+      "initial": [
+        {
+          "sha": "aedfa7813530b99b287ff439cbb7fd87108bf91c",
+          "outcome": "pass"
+        },
+        {
+          "sha": "0d4f3911dbd1f601234dfcfa3a9cbaa916fb52b8",
+          "outcome": "fail"
+        }
+      ],
+      "outcomes": {
+        "aedfa7813530b99b287ff439cbb7fd87108bf91c": "pass",
+        "11dc5bd542c6f39f9aa6dc7c715be928d4256bdf": "fail",
+        "a33b0d6f8b69bb6d3a095d817834118264bfe6e3": "pass",
+        "6a77689f1de71905433b0199eb709c2d1b3469de": "fail",
+        "34972dc217a3924ed5227d4538baf7c873e50d87": "fail",
+        "37f1971cde9d0c0058607ca453661c623141d974": "fail",
+        "0d4f3911dbd1f601234dfcfa3a9cbaa916fb52b8": "fail"
+      },
+      "skips": [],
+      "steps": [
+        {
+          "sha": "34972dc217a3924ed5227d4538baf7c873e50d87",
+          "eligible": [
+            "11dc5bd542c6f39f9aa6dc7c715be928d4256bdf",
+            "34972dc217a3924ed5227d4538baf7c873e50d87",
+            "37f1971cde9d0c0058607ca453661c623141d974",
+            "6a77689f1de71905433b0199eb709c2d1b3469de",
+            "a33b0d6f8b69bb6d3a095d817834118264bfe6e3"
+          ],
+          "outcome": "fail",
+          "output": "Bisecting: 3 revisions left to test after this (roughly 2 steps)\n[34972dc217a3924ed5227d4538baf7c873e50d87] parallel-introductions/4"
+        },
+        {
+          "sha": "a33b0d6f8b69bb6d3a095d817834118264bfe6e3",
+          "eligible": [
+            "a33b0d6f8b69bb6d3a095d817834118264bfe6e3"
+          ],
+          "outcome": "pass",
+          "output": "Bisecting: 0 revisions left to test after this (roughly 0 steps)\n[a33b0d6f8b69bb6d3a095d817834118264bfe6e3] parallel-introductions/2"
+        }
+      ],
+      "stop": {
+        "reason": "first-bad",
+        "status": 0,
+        "output": "34972dc217a3924ed5227d4538baf7c873e50d87 is the first bad commit\ncommit 34972dc217a3924ed5227d4538baf7c873e50d87\nAuthor: Benchmark <bench@example.invalid>\nDate:   Mon Jan 1 00:00:00 2024 +0000\n\n    parallel-introductions/4"
+      },
+      "transcript": "# bad: [0d4f3911dbd1f601234dfcfa3a9cbaa916fb52b8] parallel-introductions/6\n# good: [aedfa7813530b99b287ff439cbb7fd87108bf91c] parallel-introductions/0\ngit bisect start '--no-checkout' '0d4f3911dbd1f601234dfcfa3a9cbaa916fb52b8' 'aedfa7813530b99b287ff439cbb7fd87108bf91c'\n# bad: [34972dc217a3924ed5227d4538baf7c873e50d87] parallel-introductions/4\ngit bisect bad 34972dc217a3924ed5227d4538baf7c873e50d87\n# good: [a33b0d6f8b69bb6d3a095d817834118264bfe6e3] parallel-introductions/2\ngit bisect good a33b0d6f8b69bb6d3a095d817834118264bfe6e3\n# first bad commit: [34972dc217a3924ed5227d4538baf7c873e50d87] parallel-introductions/4"
+    },
+    {
+      "id": "unavailable-boundary",
+      "log": "ce078ac784b022a5163d349b68aaf7d6e3c87ac9 920c87c9e0795f51bbd5196eac0504e6f9167895\n920c87c9e0795f51bbd5196eac0504e6f9167895 dd59d943bd4f84f3a9c520724b3eb48ff3e08cd2\ndd59d943bd4f84f3a9c520724b3eb48ff3e08cd2 ffeb79fa859b46fb6f4a1e1676c88737d895036f\nffeb79fa859b46fb6f4a1e1676c88737d895036f 0db07b14fb41c0232888351d7627516ddfc901a9\n0db07b14fb41c0232888351d7627516ddfc901a9 272654f2737d24031cd86e87587fadd416a19091\n272654f2737d24031cd86e87587fadd416a19091 95dc41e6dac1c65474162d4404994eaae124bbba\n95dc41e6dac1c65474162d4404994eaae124bbba",
+      "initial": [
+        {
+          "sha": "95dc41e6dac1c65474162d4404994eaae124bbba",
+          "outcome": "pass"
+        },
+        {
+          "sha": "ce078ac784b022a5163d349b68aaf7d6e3c87ac9",
+          "outcome": "fail"
+        }
+      ],
+      "outcomes": {
+        "95dc41e6dac1c65474162d4404994eaae124bbba": "pass",
+        "272654f2737d24031cd86e87587fadd416a19091": "pass",
+        "0db07b14fb41c0232888351d7627516ddfc901a9": "pass",
+        "ffeb79fa859b46fb6f4a1e1676c88737d895036f": "fail",
+        "dd59d943bd4f84f3a9c520724b3eb48ff3e08cd2": "fail",
+        "920c87c9e0795f51bbd5196eac0504e6f9167895": "fail",
+        "ce078ac784b022a5163d349b68aaf7d6e3c87ac9": "fail"
+      },
+      "skips": [
+        "0db07b14fb41c0232888351d7627516ddfc901a9",
+        "ffeb79fa859b46fb6f4a1e1676c88737d895036f"
+      ],
+      "steps": [
+        {
+          "sha": "ffeb79fa859b46fb6f4a1e1676c88737d895036f",
+          "eligible": [
+            "0db07b14fb41c0232888351d7627516ddfc901a9",
+            "272654f2737d24031cd86e87587fadd416a19091",
+            "920c87c9e0795f51bbd5196eac0504e6f9167895",
+            "dd59d943bd4f84f3a9c520724b3eb48ff3e08cd2",
+            "ffeb79fa859b46fb6f4a1e1676c88737d895036f"
+          ],
+          "outcome": "skip",
+          "output": "Bisecting: 2 revisions left to test after this (roughly 2 steps)\n[ffeb79fa859b46fb6f4a1e1676c88737d895036f] unavailable-boundary/3"
+        },
+        {
+          "sha": "dd59d943bd4f84f3a9c520724b3eb48ff3e08cd2",
+          "eligible": [
+            "0db07b14fb41c0232888351d7627516ddfc901a9",
+            "272654f2737d24031cd86e87587fadd416a19091",
+            "920c87c9e0795f51bbd5196eac0504e6f9167895",
+            "dd59d943bd4f84f3a9c520724b3eb48ff3e08cd2"
+          ],
+          "outcome": "fail",
+          "output": "Bisecting: 2 revisions left to test after this (roughly 2 steps)\n[dd59d943bd4f84f3a9c520724b3eb48ff3e08cd2] unavailable-boundary/4"
+        },
+        {
+          "sha": "0db07b14fb41c0232888351d7627516ddfc901a9",
+          "eligible": [
+            "0db07b14fb41c0232888351d7627516ddfc901a9",
+            "272654f2737d24031cd86e87587fadd416a19091"
+          ],
+          "outcome": "skip",
+          "output": "Bisecting: 1 revision left to test after this (roughly 1 step)\n[0db07b14fb41c0232888351d7627516ddfc901a9] unavailable-boundary/2"
+        },
+        {
+          "sha": "272654f2737d24031cd86e87587fadd416a19091",
+          "eligible": [
+            "272654f2737d24031cd86e87587fadd416a19091"
+          ],
+          "outcome": "pass",
+          "output": "Bisecting: 1 revision left to test after this (roughly 1 step)\n[272654f2737d24031cd86e87587fadd416a19091] unavailable-boundary/1"
+        }
+      ],
+      "stop": {
+        "reason": "ambiguous-after-skips",
+        "status": 2,
+        "output": "There are only 'skip'ped commits left to test.\nThe first bad commit could be any of:\n0db07b14fb41c0232888351d7627516ddfc901a9\nffeb79fa859b46fb6f4a1e1676c88737d895036f\ndd59d943bd4f84f3a9c520724b3eb48ff3e08cd2\nWe cannot bisect more!"
+      },
+      "transcript": "# bad: [ce078ac784b022a5163d349b68aaf7d6e3c87ac9] unavailable-boundary/6\n# good: [95dc41e6dac1c65474162d4404994eaae124bbba] unavailable-boundary/0\ngit bisect start '--no-checkout' 'ce078ac784b022a5163d349b68aaf7d6e3c87ac9' '95dc41e6dac1c65474162d4404994eaae124bbba'\n# skip: [ffeb79fa859b46fb6f4a1e1676c88737d895036f] unavailable-boundary/3\ngit bisect skip ffeb79fa859b46fb6f4a1e1676c88737d895036f\n# bad: [dd59d943bd4f84f3a9c520724b3eb48ff3e08cd2] unavailable-boundary/4\ngit bisect bad dd59d943bd4f84f3a9c520724b3eb48ff3e08cd2\n# skip: [0db07b14fb41c0232888351d7627516ddfc901a9] unavailable-boundary/2\ngit bisect skip 0db07b14fb41c0232888351d7627516ddfc901a9\n# good: [272654f2737d24031cd86e87587fadd416a19091] unavailable-boundary/1\ngit bisect good 272654f2737d24031cd86e87587fadd416a19091\n# only skipped commits left to test\n# possible first bad commit: [dd59d943bd4f84f3a9c520724b3eb48ff3e08cd2] unavailable-boundary/4\n# possible first bad commit: [ffeb79fa859b46fb6f4a1e1676c88737d895036f] unavailable-boundary/3\n# possible first bad commit: [0db07b14fb41c0232888351d7627516ddfc901a9] unavailable-boundary/2"
+    }
+  ]
+}

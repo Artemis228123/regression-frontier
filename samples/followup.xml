@@ -1,0 +1,1 @@
+<testsuite name="checkout"><testcase classname="Checkout" name="authorizes"><error message="service unavailable"/></testcase></testsuite>

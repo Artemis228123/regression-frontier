@@ -1,0 +1,1 @@
+<testsuites><testsuite name="checkout"><testcase classname="Checkout" name="authorizes"><failure message="timeout"/></testcase><testcase classname="Checkout" name="authorizes"/></testsuite></testsuites>

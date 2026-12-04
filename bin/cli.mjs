@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 import { spawn } from 'node:child_process';
-import { createReadStream } from 'node:fs';
+import { createReadStream, realpathSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseGitLog, readGitRepository } from '../src/git.mjs';
 import { CLI_EXIT, EvidenceError, LIMITS, sanitizeDiagnostic, testKey } from '../src/model.mjs';
 import { createAnalysisService, loadSeed, startServer } from '../src/service.mjs';
@@ -163,6 +163,14 @@ export async function runCli(args, {
   }
 }
 
-if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
+const invokedDirectly = Boolean(process.argv[1]) && (() => {
+  try {
+    return realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url));
+  } catch {
+    return pathToFileURL(resolve(process.argv[1])).href === import.meta.url;
+  }
+})();
+
+if (invokedDirectly) {
   process.exitCode = await runCli(process.argv.slice(2));
 }

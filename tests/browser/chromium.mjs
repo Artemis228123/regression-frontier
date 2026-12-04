@@ -1,9 +1,21 @@
 ﻿import { spawn } from 'node:child_process';
 import { once } from 'node:events';
-import { access, mkdtemp, readFile, rm } from 'node:fs/promises';
+import { access, mkdtemp, rm } from 'node:fs/promises';
+import net from 'node:net';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
+
+function freePort() {
+  return new Promise((resolve, reject) => {
+    const server = net.createServer();
+    server.listen(0, '127.0.0.1', () => {
+      const { port } = server.address();
+      server.close(() => resolve(port));
+    });
+    server.on('error', reject);
+  });
+}
 
 async function executable() {
   const names = [
@@ -32,9 +44,10 @@ export async function until(check, description) {
 export async function chromium(t, { width, height, mobile = false }) {
   const binary = await executable();
   const profile = await mkdtemp(join(tmpdir(), 'frontier-browser-'));
-  const child = spawn(binary, ['--headless=new', '--remote-debugging-port=0', '--user-data-dir=' + profile,
+  const port = await freePort();
+  const child = spawn(binary, ['--headless=new', '--remote-debugging-port=' + port, '--user-data-dir=' + profile,
     '--disable-background-networking', '--disable-gpu', '--no-first-run', '--no-default-browser-check',
-    ...(process.platform === 'linux' && process.getuid?.() === 0 ? ['--no-sandbox'] : []), 'about:blank'],
+    ...(process.platform === 'linux' ? ['--no-sandbox', '--disable-dev-shm-usage'] : []), 'about:blank'],
     { stdio: 'ignore', windowsHide: true });
   let ws;
   let spawnError;
@@ -52,14 +65,10 @@ export async function chromium(t, { width, height, mobile = false }) {
     ws?.close();
     await rm(profile, { recursive: true, force: true, maxRetries: 12, retryDelay: 125 });
   });
-  const port = await until(async () => {
-    if (spawnError) throw spawnError;
-    if (child.exitCode !== null) throw new Error('Chromium exited with code ' + child.exitCode);
-    const info = await readFile(join(profile, 'DevToolsActivePort'), 'utf8').catch(() => '');
-    return Number(info.split('\n')[0]);
-  }, 'Chromium debugging port');
   const endpoint = 'http://127.0.0.1:' + port + '/json/list';
   const target = await until(async () => {
+    if (spawnError) throw spawnError;
+    if (child.exitCode !== null) throw new Error('Chromium exited with code ' + child.exitCode);
     let response;
     try {
       response = await fetch(endpoint, { signal: AbortSignal.timeout(1000) });
